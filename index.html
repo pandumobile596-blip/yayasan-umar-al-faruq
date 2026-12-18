@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yayasan Umar Al Faruq</title>
+<meta name="claude:search" content="Website satu halaman sebuah yayasan pendidikan Al-Qur'an untuk anak dan remaja di sebuah masjid. Berisi tentang kami, empat program belajar, cerita kegiatan, infak dan kontak. Gaya yayasan modern: latar krem, judul serif tipis, foto hero penuh, lingkaran peach dengan foto melayang, kartu program miring di atas judul raksasa, footer hitam membulat.">
+<meta name="description" content="TPA, halaqah, dan kelas tahsin untuk anak dan remaja di Masjid Umar Al Faruq, Sleman.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fef9f2;--ink:#0a0a0a;--peach:#faece2;
+  --pink:#f2d8d3;--orange:#e7a579;--green:#cbd6a2;
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --gut:max(20px,5.5vw);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+h2{font-size:clamp(38px,3.7vw,54px);line-height:1.1}
+h2 i{font-style:italic}
+.nw{white-space:nowrap}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* label bertitik */
+.label{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.02em;font-size:14px;margin-bottom:16px}
+.label::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot)}
+.pink{--dot:var(--pink)}.orange{--dot:var(--orange)}.green{--dot:var(--green)}.white{--dot:#fff}
+
+/* tombol */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 27px;border-radius:50px;font-size:15px;text-decoration:none;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;font-family:inherit;transition:background .3s,color .3s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.fill{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.fill:hover{background:#fff;color:var(--ink)}
+
+/* header */
+header{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px 20px 0}
+.logo{color:#fff;text-decoration:none;line-height:1;display:block}
+.logo b{display:block;font:500 22px/1 Inter,sans-serif;letter-spacing:-.04em}
+.logo small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.nav{display:flex;align-items:center;background:#fff;border-radius:75px;padding:6px 6px 6px 10px;gap:2px}
+.nav a{text-decoration:none;font-size:14px;padding:10px 12px;border-radius:30px}
+.nav a:not(.btn):hover{background:#f5efe6}
+.nav .btn{height:45px;padding:0 34px;margin-left:6px;color:#fff}
+#burger{display:none;width:46px;height:46px;border-radius:50%;background:#fff;border:0;cursor:pointer;place-items:center}
+#burger span{display:block;width:18px;height:1.5px;background:var(--ink);box-shadow:0 -6px 0 var(--ink)}
+#burger[aria-expanded=true] span{box-shadow:none;transform:rotate(45deg)}
+#burger[aria-expanded=true] span::after{content:"";display:block;width:18px;height:1.5px;background:var(--ink);transform:rotate(-90deg)}
+
+/* hero */
+.hero{position:relative;min-height:max(100svh,640px);display:flex;align-items:flex-end;color:#fff;border-radius:0 0 24px 24px;overflow:hidden;background:#3a3a3a}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.55),rgba(10,10,10,.1) 60%),rgba(10,10,10,.1)}
+.hero div{position:relative;z-index:1;padding:0 var(--gut) clamp(64px,9vw,120px)}
+h1{font-size:clamp(44px,4.9vw,72px);line-height:1.08;max-width:13.5em;margin-bottom:clamp(28px,4vw,56px)}
+.hero .btn{color:#fff}
+.hero .btn:hover{color:var(--ink)}
+
+/* tentang: lingkaran peach */
+.about{position:relative;padding:clamp(80px,10vw,160px) var(--gut);display:grid;place-items:center;overflow:hidden}
+.circle{position:relative;width:min(820px,100%);aspect-ratio:1;display:grid;place-items:center;text-align:center}
+.circle::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--peach);z-index:-1}
+.circle>div{max-width:520px;padding:0 20px}
+.circle h2{margin-bottom:22px}
+.circle p{max-width:44ch;margin:0 auto 32px}
+.float{position:absolute;border-radius:9px;overflow:hidden;width:var(--w);left:var(--x);top:var(--y);margin:0}
+.float img{width:100%;aspect-ratio:var(--r,4/3);object-fit:cover}
+
+/* program */
+.prog{padding:clamp(40px,6vw,80px) var(--gut) clamp(80px,10vw,160px)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;max-width:1160px;margin:0 auto}
+.intro>div:last-child{display:grid;gap:20px;max-width:360px;justify-self:end;padding-top:8px}
+.stage{position:relative;max-width:1160px;margin:clamp(40px,9vw,140px) auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,380px));justify-content:center;column-gap:clamp(40px,8vw,140px);row-gap:20px}
+.giant{position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);z-index:1;font-size:clamp(90px,16.5vw,240px);line-height:1;white-space:nowrap;pointer-events:none;margin:0}
+.card{position:relative;z-index:2;background:#fff;border-radius:13px;overflow:hidden;transform:rotate(var(--rot)) translate(var(--tx,0),var(--ty,0));transition:transform .6s ease}
+.card:hover{transform:rotate(0) translate(var(--tx,0),var(--ty,0))}
+.card:nth-child(2){--rot:4deg;--tx:-8%}
+.card:nth-child(3){--rot:4deg;--tx:4%;--ty:-15%;z-index:0}
+.card:nth-child(4){--rot:-4deg;--tx:-14%;--ty:-6%}
+.card:nth-child(5){--rot:12deg;--tx:-2%;--ty:-2%}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.card div{padding:22px 22px 30px;display:grid;gap:14px}
+.card h3{font-size:34px;line-height:1.05}
+.card small{font-size:13px;color:#5f5a52;border-top:1px solid #eee6da;padding-top:12px}
+
+/* cerita */
+.news{padding:0 var(--gut) clamp(80px,10vw,140px);max-width:1300px;margin:0 auto}
+.news .head{text-align:center;max-width:540px;margin:0 auto clamp(40px,5vw,64px)}
+.news .head h2{margin-bottom:20px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.post{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-radius:13px;overflow:hidden;background:var(--c);text-decoration:none;min-height:clamp(300px,31vw,453px)}
+.post:first-child{grid-column:span 3}
+.post:nth-child(2){grid-column:span 2;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.post img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.post:hover img{transform:scale(1.03)}
+.post>span{overflow:hidden}
+.post div{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.tags li{border:1px solid var(--ink);border-radius:50px;padding:9px 18px;font-size:11px;text-transform:uppercase;letter-spacing:.01em}
+.post h3{font-size:clamp(30px,3.7vw,54px);line-height:1.08}
+.post:nth-child(2) h3{font-size:clamp(26px,1.9vw,30px)}
+.post p{font-size:13px}
+.more{display:flex;justify-content:flex-end;margin-top:32px}
+
+/* footer */
+footer{background:var(--ink);color:#fff;border-radius:54px 54px 0 0;padding:80px var(--gut) 40px}
+.fwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:48px 40px;max-width:1300px;margin:0 auto}
+.flogo{display:inline-block;background:#fff;color:var(--ink);border-radius:60px;padding:15px 30px;text-decoration:none;font:500 22px/1 Inter,sans-serif;letter-spacing:-.04em}
+.socials{position:relative;height:150px;margin:36px 0 20px;max-width:340px}
+.socials a{position:absolute;border:1px solid #fff;border-radius:50px;padding:12px 26px;font-family:var(--serif);font-size:22px;text-decoration:none;transform:rotate(var(--r));transition:background .3s,color .3s}
+.socials a:hover{background:#fff;color:var(--ink)}
+.addr{font-size:14px;color:#cfcac2;line-height:1.6}
+.fmenu{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;padding:0;list-style:none}
+.fmenu a{text-decoration:none}
+.fmenu a:hover{text-decoration:underline}
+.infak p.big{font-size:clamp(20px,1.7vw,24px);line-height:1.15;letter-spacing:-.01em;margin-bottom:28px}
+.field{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #fff;padding:12px 0}
+.field span{font-size:15px}
+#copy{background:none;border:0;color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px;font:13px Inter,sans-serif;min-height:44px;padding:0}
+#copy svg{width:16px;height:16px}
+.infak small{display:block;font-size:13px;margin-top:14px;color:#cfcac2}
+.copyright{max-width:1300px;margin:60px auto 0;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#cfcac2}
+
+@media(max-width:1200px) and (min-width:701px){
+  .circle{width:min(820px,64vw)}
+  .float:nth-of-type(1){--x:-22%!important}
+  .float:nth-of-type(2){--x:96%!important}
+  .float:nth-of-type(3){--x:100%!important}
+}
+@media(max-width:1000px){
+  .nav{display:none}
+  #burger{display:grid}
+  .nav.open{display:flex;flex-direction:column;align-items:stretch;position:absolute;top:76px;right:20px;left:20px;border-radius:20px;padding:12px}
+  .nav.open a{padding:14px 16px;font-size:16px}
+  .nav.open .btn{margin:6px 0 0}
+  .stage{grid-template-columns:minmax(0,1fr);max-width:560px}
+  .giant{display:none}
+  .card{transform:none!important}
+  .post,.post:nth-child(2){grid-column:span 3;grid-template-columns:minmax(0,1fr)}
+  .post>span{aspect-ratio:16/10}
+  .post:nth-child(2) h3{font-size:30px}
+  .fwrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+  .intro{grid-template-columns:minmax(0,1fr)}
+  .intro>div:last-child{justify-self:start;max-width:none;font-size:16px}
+  .about{padding-inline:0;display:block;place-items:normal}
+  .circle{width:174vw;max-width:none;margin-left:calc(50% - 87vw)}
+  .circle>div{max-width:min(360px,90vw)}
+  .float:nth-of-type(1){--x:24%!important;--y:4%!important;--w:16%!important}
+  .float:nth-of-type(2){--x:56%!important;--y:2%!important;--w:20%!important}
+  .float:nth-of-type(3){--x:61%!important;--y:77%!important;--w:15%!important}
+  .float:nth-of-type(4){--x:25%!important;--y:79%!important;--w:22%!important}
+  .card div{padding:20px 16px 24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#beranda" aria-label="Yayasan Umar Al Faruq, ke atas"><b>UMAR AL FARUQ</b><small>Yayasan Pendidikan Al-Qur'an</small></a>
+  <nav class="nav" id="nav" aria-label="Navigasi utama">
+    <a href="#tentang">Tentang Kami</a>
+    <a href="#program">Program</a>
+    <a href="#cerita">Kegiatan</a>
+    <a href="#infak">Infak</a>
+    <a class="btn fill" href="#kontak">Kontak</a>
+  </nav>
+  <button id="burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+</header>
+
+<section class="hero" id="beranda">
+  <img src="img/halaqah-putra.webp" alt="Pengajar menyimak bacaan Al-Qur'an santri putra di masjid">
+  <div>
+    <h1>Menemani anak-anak belajar <span class="nw">Al-Qur'an</span>, dari huruf pertama sampai hafalan</h1>
+    <a class="btn fill" href="#tentang">Tentang Kami</a>
+  </div>
+</section>
+
+<section class="about" id="tentang">
+  <div class="circle">
+    <figure class="float" style="--w:20%;--x:-30%;--y:10%;--r:1"><img src="img/bukber-anak.webp" alt="Santri putri duduk di tikar menunggu waktu berbuka"></figure>
+    <figure class="float" style="--w:26%;--x:110%;--y:4%"><img src="img/ifthar-court.webp" alt="Suasana Ifthar Court dengan lampu bulan dan bintang"></figure>
+    <figure class="float" style="--w:19%;--x:112%;--y:52%;--r:4/5"><img src="img/masjid.webp" alt="Masjid Umar Al Faruq"></figure>
+    <figure class="float" style="--w:20%;--x:2%;--y:76%"><img src="img/tpa-anak-2.webp" alt="Santri TPA putri duduk bersama"></figure>
+    <div>
+      <span class="label pink">Tentang Kami</span>
+      <h2>Mengajak anak dan remaja <i>akrab</i> dengan <span class="nw">Al-Qur'an</span></h2>
+      <p>Sejak 2015, Yayasan Umar Al Faruq mengadakan kegiatan belajar Al-Qur'an di Masjid Umar Al Faruq, Sleman. Santrinya anak-anak dan remaja dari lingkungan sekitar, putra dan putri, dengan kelas yang dipisah.</p>
+      <a class="btn" href="#program">Lihat Program</a>
+    </div>
+  </div>
+</section>
+
+<section class="prog" id="program">
+  <div class="intro">
+    <div>
+      <span class="label orange">Program Kami</span>
+      <h2>Kegiatan Yayasan</h2>
+    </div>
+    <div>
+      <p>Belajar Al-Qur'an butuh waktu dan pendampingan yang sabar. Karena itu kelasnya kami buat kecil, dan setiap santri punya pengajar yang mengikuti perkembangannya.</p>
+      <p>Saat ini ada empat program yang berjalan: TPA Anak, Halaqah Al-Qur'an, Tahsin &amp; Tahfidz, dan Kegiatan Ramadhan.</p>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <h2 class="giant" aria-hidden="true">Program Belajar</h2>
+  </div>
+</section>
+
+<section class="news" id="cerita">
+  <div class="head">
+    <span class="label green">Kabar Kegiatan</span>
+    <h2>Cerita dari Masjid</h2>
+    <p>Dokumentasi kegiatan santri, mulai dari halaqah harian sampai acara bersama di bulan Ramadhan.</p>
+  </div>
+  <div class="posts">
+    <a class="post" href="https://www.instagram.com/yayasanumaralfaruq/" rel="noopener" style="--c:#d7a49c">
+      <span><img src="img/bukber-putri.webp" alt="Santri putri tersenyum saat buka puasa bersama di masjid" loading="lazy"></span>
+      <div>
+        <ul class="tags"><li>Ramadhan</li><li>Santri Putri</li></ul>
+        <h3>Buka Puasa Bersama Santri Putri di Masjid</h3>
+        <p>Dokumentasi kegiatan | Masjid Umar Al Faruq</p>
+      </div>
+    </a>
+    <a class="post" href="https://www.instagram.com/yayasanumaralfaruq/" rel="noopener" style="--c:#f7ebea">
+      <span><img src="img/ramadhan-fest.webp" alt="Santri putra mengacungkan jempol di acara RMD Fest" loading="lazy"></span>
+      <div>
+        <ul class="tags"><li>Ramadhan</li><li>Santri Putra</li></ul>
+        <h3>Serunya RMD Fest Bersama Santri Putra</h3>
+        <p>Dokumentasi kegiatan | Halaman yayasan</p>
+      </div>
+    </a>
+  </div>
+  <div class="more"><a class="btn" href="https://www.instagram.com/yayasanumaralfaruq/" rel="noopener">Lihat di Instagram</a></div>
+</section>
+
+<footer id="kontak">
+  <div class="fwrap">
+    <div>
+      <a class="flogo" href="#beranda">UMAR AL FARUQ</a>
+      <div class="socials">
+        <a href="https://wa.me/6281234567890" rel="noopener" style="left:0;top:64px;--r:0deg">WhatsApp</a>
+        <a href="https://www.instagram.com/yayasanumaralfaruq/" rel="noopener" style="left:118px;top:12px;--r:11.9deg">Instagram</a>
+        <a href="https://maps.google.com/?q=Masjid+Umar+Al+Faruq+Sleman" rel="noopener" style="left:170px;top:84px;--r:-14deg">Lokasi</a>
+      </div>
+      <p class="addr">Jl. Kaliurang Km 9, Ngaglik, Sleman, Yogyakarta<br>WhatsApp admin: 0812-3456-7890</p>
+      <ul class="fmenu">
+        <li><a href="#tentang">Tentang Kami</a></li>
+        <li><a href="#program">Program</a></li>
+        <li><a href="#cerita">Kegiatan</a></li>
+        <li><a href="#infak">Infak</a></li>
+      </ul>
+    </div>
+    <div class="infak" id="infak">
+      <span class="label white">Infak</span>
+      <p class="big">Bantu kebutuhan belajar santri, seperti mushaf, buku Iqro', dan alat tulis.</p>
+      <div class="field">
+        <span>BSI <span id="rek">7123456789</span> a.n. Yayasan Umar Al Faruq</span>
+        <button id="copy" type="button" aria-label="Salin nomor rekening"><span id="copyText">Salin</span><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.4" aria-hidden="true"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
+      </div>
+      <small>Setelah transfer, kirim bukti ke WhatsApp admin supaya bisa kami catat.</small>
+    </div>
+  </div>
+  <p class="copyright"><span>© Yayasan Umar Al Faruq | 2026</span><span>Masjid Umar Al Faruq, Sleman</span></p>
+</footer>
+
+<script>
+{
+  const prog = [
+    {t:"TPA Anak", d:"Untuk anak TK dan SD. Belajar huruf hijaiyah, Iqro', hafalan surat pendek, dan doa sehari-hari.", j:"Senin–Kamis, 15.30–17.00", img:"tpa-bersama-pengajar", a:"Pengajar TPA bersama anak-anak"},
+    {t:"Halaqah Al-Qur'an", d:"Santri duduk melingkar dalam kelompok kecil, membaca bergantian, lalu setoran ke pendamping.", j:"Sabtu–Ahad, ba'da Subuh", img:"halaqah-putri", a:"Santri putri duduk melingkar membaca Al-Qur'an"},
+    {t:"Tahsin & Tahfidz", d:"Untuk remaja. Memperbaiki makhraj dan tajwid, lalu menambah hafalan sedikit demi sedikit.", j:"Selasa & Jumat, ba'da Maghrib", img:"kelas-tahsin", a:"Ustadz membaca Al-Qur'an di depan kelas"},
+    {t:"Kegiatan Ramadhan", d:"Buka puasa bersama, kajian, Ifthar Court, dan RMD Fest. Santri dan warga sekitar boleh ikut.", j:"Selama bulan Ramadhan", img:"tpa-anak", a:"Anak-anak duduk mendengarkan di serambi"}
+  ];
+  document.getElementById('stage').insertAdjacentHTML('beforeend', prog.map(p=>`
+    <article class="card">
+      <img src="img/${p.img}.webp" alt="${p.a}" loading="lazy">
+      <div><h3>${p.t}</h3><p>${p.d}</p><small>Jadwal: ${p.j}</small></div>
+    </article>`).join(''));
+
+  const nav = document.getElementById('nav'), burger = document.getElementById('burger');
+  const setMenu = o => {nav.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Tutup menu':'Buka menu')};
+  burger.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+
+  const t = document.getElementById('copyText');
+  document.getElementById('copy').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(document.getElementById('rek').textContent);t.textContent='Tersalin'}
+    catch(e){t.textContent='Salin manual'}
+    setTimeout(()=>t.textContent='Salin',1800);
+  });
+}
+</script>
+</body>
+</html>
